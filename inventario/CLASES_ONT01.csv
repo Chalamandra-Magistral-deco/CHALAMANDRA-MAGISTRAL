@@ -1,0 +1,47 @@
+class_id,canonical_name,family,definition,status,evidence_status,notes
+CM/G1/ORGANIZATION/001,Organization,Identidad organizacional,"Entidad organizacional identificable con identidad, proposito, estructura y responsabilidad empresarial, con capacidad de tomar decisiones y asumir obligaciones",candidate,unknown,DEC-TAX-001: contiene OrganizationalUnit
+CM/G1/ORGANIZATIONALUNIT/002,OrganizationalUnit,Identidad organizacional,"Unidad interna de una Organization, con responsable, alcance y recursos asignados, sin identidad juridica propia separada",candidate,unknown,DEC-TAX-001: padre de BusinessUnit
+CM/G1/GOVERNANCEBODY/003,GovernanceBody,Gobierno,"Instancia con responsabilidad formal de gobierno organizacional, con composicion, mandato y ambito de decision",candidate,unknown,"Par 13: Gobierno, ONT-01 v0.1 4.3"
+CM/G1/AUTHORITY/004,Authority,Gobierno,"Facultad legitima y delimitada para ejercer competencias o tomar decisiones, otorgada por GovernanceBody o Policy, con alcance y limites",candidate,unknown,"Par 13: Gobierno, ONT-01 v0.1 4.3"
+CM/G1/POLICY/005,Policy,Gobierno,"Regla o directriz aprobada que orienta o restringe actuaciones, con vigencia, responsable y ambito",candidate,unknown,"Par 13: Gobierno, ONT-01 v0.1 4.3"
+CM/G1/PURPOSE/006,Purpose,Direccion,"Razon fundamental de existencia de la organizacion, estable y orientadora, que justifica su existencia mas alla de productos o resultados",candidate,unknown,"DEC-TAX-009: distinta de Mission, es razon de existencia"
+CM/G1/OBJECTIVE/007,Objective,Objetivos,"Resultado deseado definido por Strategy, con dueno y vigencia",candidate,unknown,"DEC-TAX-004: distinta de KeyResult, es meta"
+CM/G1/STRATEGY/008,Strategy,Direccion,"Elecciones y lineas de accion para alcanzar objetivos bajo restricciones, con responsable, vigencia y criterios de exito",candidate,unknown,"Par 14: Direccion, ONT-01 v0.1 4.2"
+CM/G1/INITIATIVE/009,Initiative,Iniciativas,"Esfuerzo organizado y delimitado con objetivo, alcance, responsable y vigencia, para producir cambio o resultado, que implementa Strategy",candidate,unknown,"DEC-TAX-010: distinta de Program, es esfuerzo unico"
+CM/G1/DECISION/010,Decision,Decision,"Seleccion justificada de una alternativa dentro de un contexto de decision, con autoridad, fecha y justificacion",candidate,unknown,"Par 14: Decision, ONT-01 v0.1 4.7"
+CM/G1/DECISIONRECORD/011,DecisionRecord,Decision,"Registro estructurado de contexto, justificacion, autoridad, fecha y resultado de una Decision",candidate,unknown,"Par 14: Decision, ONT-01 v0.1 4.7"
+CM/G1/ASSUMPTION/012,Assumption,Decision,"Supuesto explicito asumido como verdadero para decidir o planear, con riesgo si es falso, responsable y vigencia",candidate,unknown,"Par 14: Decision, supuesto explicito"
+CM/G1/MARKET/013,Market,Comercial,"Ambito de intercambio donde se encuentran oferta y demanda, con segmento, geografia y reglas de intercambio",candidate,unknown,Par 15: Comercial
+CM/G1/CUSTOMERSEGMENT/014,CustomerSegment,Comercial,"Agrupacion de clientes actuales o potenciales con caracteristicas comercialmente relevantes, con criterios de segmentacion",candidate,unknown,"Par 15: Comercial, ONT-01 v0.1 4.8"
+CM/G1/OPPORTUNITY/015,Opportunity,Comercial,"Oportunidad comercial identificada, con necesidad, segmento, valor estimado y probabilidad, que puede originar Offer",candidate,unknown,Par 15: Comercial
+CM/G1/OFFER/016,Offer,Comercial,"Propuesta de valor comercial dirigida a un segmento o mercado bajo condiciones definidas, con capacidad de generar EconomicEvent",candidate,unknown,"DEC-TAX-006: distinta de ProductPortfolio, es propuesta unica"
+CM/G1/CAPABILITY/017,Capability,Pendiente,Pendiente,eliminated,unknown,"DEC-TAX-003: sinonimo de BusinessCapability en ONT-01, eliminada"
+CM/G1/PROCESS/018,Process,Pendiente,Pendiente,eliminated,unknown,"DEC-TAX-002: sinonimo de BusinessProcess en ONT-01, eliminada, conservar BusinessProcess"
+CM/G1/ROLE/019,Role,Capacidades,"Conjunto de responsabilidades y autoridades asignadas a un actor, con competencias requeridas y alcance",candidate,unknown,Par 16: Capacidades
+CM/G1/ACTIVITY/020,Activity,Actividades y responsabilidades,"Unidad de trabajo ejecutable con entradas, salidas, actor y vigencia, dentro de un BusinessProcess",candidate,unknown,"DEC-TAX-007: distinta de Responsibility, es trabajo ejecutable"
+CM/G1/RESOURCE/021,Resource,Recursos,"Medio disponible o necesario para ejecutar actividades, con tipo, disponibilidad y costo",candidate,unknown,Par 16: Recursos
+CM/G1/ASSET/022,Asset,Recursos,"Recurso con valor economico reconocido, con propietario, vida util y valor",candidate,unknown,Par 16: Recursos
+CM/G1/HUMANRESOURCE/023,HumanResource,Recursos,"Persona o equipo con competencias, disponibilidad y costo, asignado a roles y actividades",candidate,unknown,Par 16: Recursos
+CM/G1/TECHNOLOGYRESOURCE/024,TechnologyResource,Recursos,"Herramienta, sistema o infraestructura tecnologica disponible, con version, capacidad y costo",candidate,unknown,Par 16: Recursos
+CM/G1/CAPITAL/025,Capital,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/BUDGET/026,Budget,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/ECONOMICEVENT/027,EconomicEvent,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/REVENUE/028,Revenue,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/EXPENSE/029,Expense,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/INVESTMENT/030,Investment,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/RISK/031,Risk,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/CONSTRAINT/032,Constraint,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/METRIC/033,Metric,Control,"Definicion de medicion con unidad, formula y metodo, reutilizable, sin Target ni valor actual",candidate,unknown,"DEC-TAX-005: distinta de KeyResult, es definicion de medicion"
+CM/G1/TARGET/034,Target,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/OUTCOME/035,Outcome,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/EVIDENCE/036,Evidence,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/REVIEW/037,Review,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/BUSINESSUNIT/038,BusinessUnit,Identidad organizacional,"Unidad organizacional especializada SUB OrganizationalUnit, con responsabilidades y limites empresariales definidos, con presupuesto y oferta propios",candidate,unknown,"DEC-TAX-001: SUB OrganizationalUnit, no sinonimo"
+CM/G1/VISION/039,Vision,Direccion,"Estado futuro deseado con horizonte temporal, que orienta Strategy y decisiones, sin describir funcion actual",candidate,unknown,"DEC-TAX-008: distinta de Mission, es futuro deseado"
+CM/G1/MISSION/040,Mission,Direccion,"Funcion y contribucion que la organizacion asume en el presente, con beneficiarios y ambito, sin describir futuro deseado",candidate,unknown,"DEC-TAX-008 + DEC-TAX-009: distinta de Vision y Purpose, es funcion presente que realiza Purpose"
+CM/G1/KEYRESULT/041,KeyResult,Objetivos,"Resultado clave medible que evidencia progreso hacia Objective, con Metric y Target",candidate,unknown,"DEC-TAX-004 + DEC-TAX-005: distinta de Objective y Metric, usa Metric + Target"
+CM/G1/PROGRAM/042,Program,Iniciativas,"Conjunto coordinado de iniciativas relacionadas bajo gobierno comun, con objetivo compartido, criterios de coordinacion y responsable de programa",candidate,unknown,"DEC-TAX-010: distinta de Initiative, es conjunto que contiene Initiative"
+CM/G1/RESPONSIBILITY/043,Responsibility,Actividades y responsabilidades,"Obligacion de rendir cuentas por Activity, Outcome o Decision, asignada a Role u OrganizationalUnit, con alcance y criterios",candidate,unknown,"DEC-TAX-007: distinta de Activity, es obligacion de rendir cuentas"
+CM/G1/PRODUCTPORTFOLIO/044,ProductPortfolio,Comercial,"Conjunto organizado de productos y ofertas bajo responsabilidad organizacional, con criterios de inclusion y responsable",candidate,unknown,"DEC-TAX-006: distinta de Offer, es conjunto que contiene Offer"
+CM/G1/BUSINESSPROCESS/045,BusinessProcess,Procesos empresariales,"Conjunto estructurado de actividades que transforma entradas en resultados de valor empresarial, con responsable, entradas, salidas y criterios de desempeno",candidate,unknown,"DEC-TAX-002: conserva BusinessProcess, elimina Process"
+CM/G1/BUSINESSCAPABILITY/046,BusinessCapability,Procesos empresariales,"Capacidad organizacional para producir un resultado empresarial mediante recursos, conocimientos y procesos, con nivel de madurez y responsable",candidate,unknown,"DEC-TAX-003: conserva BusinessCapability, elimina Capability"
