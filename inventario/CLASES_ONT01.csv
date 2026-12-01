@@ -15,27 +15,27 @@ CM/G1/MARKET/013,Market,Comercial,"Ambito de intercambio donde se encuentran ofe
 CM/G1/CUSTOMERSEGMENT/014,CustomerSegment,Comercial,"Agrupacion de clientes actuales o potenciales con caracteristicas comercialmente relevantes, con criterios de segmentacion",candidate,unknown,"Par 15: Comercial, ONT-01 v0.1 4.8"
 CM/G1/OPPORTUNITY/015,Opportunity,Comercial,"Oportunidad comercial identificada, con necesidad, segmento, valor estimado y probabilidad, que puede originar Offer",candidate,unknown,Par 15: Comercial
 CM/G1/OFFER/016,Offer,Comercial,"Propuesta de valor comercial dirigida a un segmento o mercado bajo condiciones definidas, con capacidad de generar EconomicEvent",candidate,unknown,"DEC-TAX-006: distinta de ProductPortfolio, es propuesta unica"
-CM/G1/CAPABILITY/017,Capability,Pendiente,Pendiente,eliminated,unknown,"DEC-TAX-003: sinonimo de BusinessCapability en ONT-01, eliminada"
-CM/G1/PROCESS/018,Process,Pendiente,Pendiente,eliminated,unknown,"DEC-TAX-002: sinonimo de BusinessProcess en ONT-01, eliminada, conservar BusinessProcess"
-CM/G1/ROLE/019,Role,Capacidades,"Conjunto de responsabilidades y autoridades asignadas a un actor, con competencias requeridas y alcance",candidate,unknown,Par 16: Capacidades
+CM/G1/CAPABILITY/017,Capability,Procesos empresariales,Pendiente,eliminated,unknown,"DEC-TAX-003: sinonimo de BusinessCapability en ONT-01, eliminada"
+CM/G1/PROCESS/018,Process,Procesos empresariales,Pendiente,eliminated,unknown,"DEC-TAX-002: sinonimo de BusinessProcess en ONT-01, eliminada, conservar BusinessProcess"
+CM/G1/ROLE/019,Role,Actividades y responsabilidades,"Conjunto de responsabilidades y autoridades asignadas a un actor, con competencias requeridas y alcance",candidate,unknown,Par 16: Capacidades
 CM/G1/ACTIVITY/020,Activity,Actividades y responsabilidades,"Unidad de trabajo ejecutable con entradas, salidas, actor y vigencia, dentro de un BusinessProcess",candidate,unknown,"DEC-TAX-007: distinta de Responsibility, es trabajo ejecutable"
 CM/G1/RESOURCE/021,Resource,Recursos,"Medio disponible o necesario para ejecutar actividades, con tipo, disponibilidad y costo",candidate,unknown,Par 16: Recursos
 CM/G1/ASSET/022,Asset,Recursos,"Recurso con valor economico reconocido, con propietario, vida util y valor",candidate,unknown,Par 16: Recursos
 CM/G1/HUMANRESOURCE/023,HumanResource,Recursos,"Persona o equipo con competencias, disponibilidad y costo, asignado a roles y actividades",candidate,unknown,Par 16: Recursos
 CM/G1/TECHNOLOGYRESOURCE/024,TechnologyResource,Recursos,"Herramienta, sistema o infraestructura tecnologica disponible, con version, capacidad y costo",candidate,unknown,Par 16: Recursos
-CM/G1/CAPITAL/025,Capital,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/BUDGET/026,Budget,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/ECONOMICEVENT/027,EconomicEvent,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/REVENUE/028,Revenue,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/EXPENSE/029,Expense,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/INVESTMENT/030,Investment,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/RISK/031,Risk,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/CONSTRAINT/032,Constraint,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/METRIC/033,Metric,Control,"Definicion de medicion con unidad, formula y metodo, reutilizable, sin Target ni valor actual",candidate,unknown,"DEC-TAX-005: distinta de KeyResult, es definicion de medicion"
-CM/G1/TARGET/034,Target,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/OUTCOME/035,Outcome,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/EVIDENCE/036,Evidence,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
-CM/G1/REVIEW/037,Review,Pendiente,Pendiente,candidate,unknown,origen=docs/ontology
+CM/G1/CAPITAL/025,Capital,Economía,"Recursos financieros o valor económico disponible o comprometido, según definición explícita.",candidate,unknown,origen=docs/ontology
+CM/G1/BUDGET/026,Budget,Economía,"Plan cuantificado de ingresos, gastos, inversiones o asignaciones para un periodo.",candidate,unknown,origen=docs/ontology
+CM/G1/ECONOMICEVENT/027,EconomicEvent,Economía,Suceso económico identificable que produce o puede producir un efecto económico.,candidate,unknown,origen=docs/ontology
+CM/G1/REVENUE/028,Revenue,Economía,Ingreso reconocido conforme a una regla contable o económica definida.,candidate,unknown,origen=docs/ontology
+CM/G1/EXPENSE/029,Expense,Economía,Consumo de recursos reconocido como gasto conforme a una regla definida.,candidate,unknown,origen=docs/ontology
+CM/G1/INVESTMENT/030,Investment,Economía,"Asignación de recursos con expectativa de beneficios futuros, horizonte y riesgo determinados.",candidate,unknown,origen=docs/ontology
+CM/G1/RISK/031,Risk,Control,"Evento o condición incierta que puede afectar objetivos, con probabilidad e impacto estimables, expuesto por Activity y mitigado por Policy.",candidate,unknown,origen=docs/ontology
+CM/G1/CONSTRAINT/032,Constraint,Control,"Límite o condición que restringe decisiones, actividades o recursos, con origen y vigencia.",candidate,unknown,origen=docs/ontology
+CM/G1/METRIC/033,Metric,Objetivos,"Definicion de medicion con unidad, formula y metodo, reutilizable, sin Target ni valor actual",candidate,unknown,"DEC-TAX-005: distinta de KeyResult, es definicion de medicion"
+CM/G1/TARGET/034,Target,Objetivos,"Valor objetivo asociado a Metric para un periodo u Objective, con valor esperado y fecha.",candidate,unknown,origen=docs/ontology
+CM/G1/OUTCOME/035,Outcome,Resultados,"Resultado observable producido por Decision o Initiative, distinto de output, con evidencia que lo respalda.",candidate,unknown,origen=docs/ontology
+CM/G1/EVIDENCE/036,Evidence,Resultados,"Registro verificable que respalda una afirmación de clase, relación o decisión, con procedencia y fecha. Evidence no respalda Evidence.",candidate,unknown,origen=docs/ontology
+CM/G1/REVIEW/037,Review,Resultados,"Evaluación estructurada de un Outcome, Decision o proceso, con criterios, hallazgos y fecha.",candidate,unknown,origen=docs/ontology
 CM/G1/BUSINESSUNIT/038,BusinessUnit,Identidad organizacional,"Unidad organizacional especializada SUB OrganizationalUnit, con responsabilidades y limites empresariales definidos, con presupuesto y oferta propios",candidate,unknown,"DEC-TAX-001: SUB OrganizationalUnit, no sinonimo"
 CM/G1/VISION/039,Vision,Direccion,"Estado futuro deseado con horizonte temporal, que orienta Strategy y decisiones, sin describir funcion actual",candidate,unknown,"DEC-TAX-008: distinta de Mission, es futuro deseado"
 CM/G1/MISSION/040,Mission,Direccion,"Funcion y contribucion que la organizacion asume en el presente, con beneficiarios y ambito, sin describir futuro deseado",candidate,unknown,"DEC-TAX-008 + DEC-TAX-009: distinta de Vision y Purpose, es funcion presente que realiza Purpose"
