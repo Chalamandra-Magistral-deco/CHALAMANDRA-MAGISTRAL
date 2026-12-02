@@ -46,3 +46,18 @@ test_wallet.html
 # Protecciones adicionales
 
 supabase/.temp/
+evidencia/
+audit_duplicados.py
+
+# Backups y archivos de pre-procesamiento
+*.pre-*
+*.pre-rel-*
+*.bak
+*.orig
+*.swp
+*~
+
+# Artefactos de auditoría (si decides mantenerlos en el repo, coméntalo)
+.audit/
+snapshot/
+*.log
