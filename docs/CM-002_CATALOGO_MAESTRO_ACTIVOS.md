@@ -54,7 +54,7 @@ Convenciones económicas:
 
 | ID | Repositorio / activo | Tipo | Función documentada | Estado documentado | Evidencia técnica disponible | Dependencias declaradas / visibles | Precio vigente | Ventas e ingreso | Costes y margen | Valor comercial | Riesgos principales | Decisión recomendada |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CM-ACT-001 | [CHALAMANDRA-MAGISTRAL](https://github.com/Chalamandra-Magistral-deco/CHALAMANDRA-MAGISTRAL) | Portal institucional / canal | Punto de entrada institucional, metodología, contacto, privacidad y términos | README declara Vercel y main canónica; despliegue actual no inspeccionado | README; HTML/CSS/JS declarados; GTM y Formspree declarados | Vercel, GTM, Formspree, dominio y contenido | No aplica como producto; precios no verificados | P | P | Alto como canal y activo de identidad; no es ingreso por sí mismo | Analítica, consentimiento, formularios, consistencia de dominio, conversión y mantenimiento | Mantener como portal central; conectar ofertas verificadas y medir leads |
+| CM-ACT-001 | [CHALAMANDRA-MAGISTRAL](https://github.com/Chalamandra-Magistral-deco/CHALAMANDRA-MAGISTRAL) | Portal institucional / canal | Punto de entrada institucional, metodología, contacto, privacidad y términos | Producción comprobada en Vercel el 2026-12-03; `www` HTTP 200 y apex HTTP 301 hacia `www`; deployment READY asociado a `main` | README, respuesta HTTPS/HTML, canonical, DNS Cloudflare, asociación de dominio y metadata de deployment Vercel | Vercel, Cloudflare DNS, GTM, Formspree, dominio y contenido | No aplica como producto; precios no verificados | P | P | Alto como canal y activo de identidad; no es ingreso por sí mismo | Analítica, consentimiento, formularios, consistencia de dominio, conversión y mantenimiento; variación histórica de A del apex aún sin explicación | Mantener como portal central; conservar `www` como canónico; no cambiar DNS sin evidencia y autorización |
 | CM-ACT-002 | [CatedralX](https://github.com/Chalamandra-Magistral-deco/CatedralX) | Motor interno de análisis financiero experimental | Procesa series de precios, métricas, etiquetas analíticas y evaluación posterior | README declara desarrollo; explícitamente no validado para trading real ni ejecución de órdenes | README; estructura declarada `elite/`, `BIN/`, `tests/`, `docs/`; pruebas no ejecutadas en esta auditoría | Python 3.12+, dependencias lock, datos de mercado, estado local | No comercializar actualmente | P | P | Alto como I+D interno; valor monetario no demostrado | Riesgo financiero, sobreinterpretación de buy/sell/hold, backtesting y validación insuficientes | Mantener interno; prohibir promesas de rentabilidad y conexión a capital real |
 | CM-ACT-003 | [Tricentric-Integration](https://github.com/Chalamandra-Magistral-deco/Tricentric-Integration) | Aplicación / producto candidato SRAP | Autoevaluación gamificada HEAD·HEART·BODY; evaluación, prácticas, XP y análisis IA | README describe arquitectura de producción endurecida; pruebas de integración real y despliegue no verificados aquí | README; React 19, TypeScript, Supabase, PostgreSQL/RLS, Edge Functions; lista de pruebas manuales | Supabase Auth/DB/RLS/Edge Functions, Gemini, Vercel | No documentado | P | P | Medio-alto como producto digital si se define público, resultado y soporte | Dependencia de Supabase/Gemini, cuotas, privacidad, claims de salud; no es diagnóstico médico ni de salud mental | Mantener como candidato; probar flujo completo, costes por usuario y propuesta comercial |
 | CM-ACT-004 | [SYSTEM_DECODE_MAGIS-v12.0-FLUX](https://github.com/Chalamandra-Magistral-deco/SYSTEM_DECODE_MAGIS-v12.0-FLUX) | Plataforma SaaS / espacio multimodal | Análisis, búsqueda con fuentes, imagen, vídeo, voz, conversación y créditos | README describe autenticación, créditos y API server-side; pagos Stripe opcionales/configurables, no verificados en cuenta | README; React/TS, Vercel Functions, Supabase, Gemini/Veo, Stripe opcional; migraciones y rutas declaradas | Vercel, Supabase, Gemini/Veo, Stripe opcional, almacenamiento y observabilidad | No hay precio activo verificado | P | P; coste IA real desconocido | Alto como candidato recurrente, condicionado a coste unitario y retención | Créditos no equivalen a coste del proveedor; generación multimedia puede ser costosa; configuración de pagos y seguridad por probar | Priorizar medición de coste por operación y límites de consumo antes de vender planes |
@@ -229,3 +229,119 @@ La siguiente actualización debe adjuntar, por activo:
 ---
 
 **Cierre:** este catálogo es una línea base documental del portafolio de repositorios de Chalamandra Magistral DecoX. El siguiente salto de madurez no es crear más activos: es probar los flujos existentes, medir coste y conversión, y acreditar qué activos producen valor económico real.
+
+
+## 10. Actualización de evidencia — dominio institucional y despliegue (2026-12-03)
+
+Esta sección actualiza la línea base del activo **CM-ACT-001** con pruebas de DNS, HTTPS y trazabilidad de producción realizadas el 2026-12-03. No sustituye las reservas de alcance de las secciones anteriores: no se han auditado ventas, costes, conversión ni todas las funciones internas del portal.
+
+### 10.1 DNS autoritativo observado
+
+Nameservers delegados:
+- `lucy.ns.cloudflare.com`
+- `norm.ns.cloudflare.com`
+
+SOA consultado en ambos:
+- MNAME: `lucy.ns.cloudflare.com`
+- RNAME: `dns.cloudflare.com`
+- Serial: `2421408414`
+- Refresh: `10000`; Retry: `2400`; Expire: `604800`; Minimum: `1800`
+
+El serial y los parámetros SOA coincidieron en las consultas realizadas a ambos nameservers. Esto no prueba por sí solo que todas las respuestas DNS sean idénticas en cada nodo anycast o instante.
+
+### 10.2 Registros DNS observados
+
+| Nombre | Tipo | Valor observado |
+|---|---|---|
+| `chalamandramagistral.com` | A | `64.29.17.1`, `216.198.79.1` en la ronda más reciente; también se observaron anteriormente `64.29.17.65`, `216.198.79.65` |
+| `www` | CNAME | `456c8d5bbdf78746.vercel-dns-017.com` |
+| `interactive` | CNAME | `4e33289ab7aa5ae2.vercel-dns-017.com` |
+| `triada` | CNAME | `38cca33ba2839761.vercel-dns-017.com` |
+| `pirinola` | CNAME | `ee704d4a3fb96700.vercel-dns-017.com` |
+| `systemdecode` | CNAME | `ed24609492b0d3a5.vercel-dns-017.com` |
+| `tricentric` | CNAME | `4c38bd9f91da1aaa.vercel-dns-017.com` |
+| `oraculo` | CNAME | `b5cd75d857d3a639.vercel-dns-017.com` |
+
+Los seis subdominios de aplicaciones y `www` devolvieron los CNAME indicados en las consultas a Lucy y Norm. La existencia del CNAME no demuestra por sí sola la disponibilidad funcional de cada aplicación.
+
+**Variación histórica del apex:** en distintas rondas se observaron los pares Vercel terminados en `.1` y `.65`. En la última ronda comparativa, Lucy y Norm respondieron ambos con el par `.1` por UDP y TCP. El SOA se mantuvo coincidente. La causa de la variación no quedó identificada; no clasificar como propagación incompleta ni como configuración incorrecta sin evidencia adicional.
+
+### 10.3 Correo y políticas de dominio
+
+Los MX se comprobaron con consultas UDP y TCP a ambos nameservers. Las cuatro respuestas fueron consistentes:
+
+| Prioridad | Destino |
+|---:|---|
+| 100 | `route1.mx.cloudflare.net.` |
+| 80 | `route3.mx.cloudflare.net.` |
+| 95 | `route2.mx.cloudflare.net.` |
+
+La salida multilineal confirmó los nombres absolutos correctos; una salida anterior concatenada no representaba el destino real. No se detectó motivo para cambiar los MX.
+
+TXT observados en el apex:
+- `atlassian-sending-domain-verification=5200ef89-5891-46c6-bd55-c574a5376042`
+- `google-site-verification=x1nuAArJmQjW7N7sbnpkPQnlCcZw9uAlUw81tN9Gj3A`
+- `v=spf1 include:_spf.mx.cloudflare.net ~all`
+
+DMARC observado:
+- `v=DMARC1; p=quarantine; rua=mailto:6699686f34384fed865e10cc999ab4a9@dmarc-reports.cloudflare.net,mailto:bb2e815690f0888375f972f6@rua.dnsdoctor.dev`
+
+Estas consultas prueban publicación DNS de los registros, no la entregabilidad integral del correo ni el alineamiento efectivo de mensajes.
+
+### 10.4 HTTPS, redirección y canonical
+
+Pruebas realizadas el 2026-12-03:
+
+| URL | Resultado |
+|---|---|
+| `https://chalamandramagistral.com/` | HTTP 301 a `https://www.chalamandramagistral.com/` |
+| `https://www.chalamandramagistral.com/` | HTTP 200; servidor Vercel |
+
+El HTML descargado desde la URL final declaró:
+- Title: `Chalamandra Magistral DecoX | Consultoría, metodologías y diseño de sistemas`
+- Canonical: `https://www.chalamandramagistral.com/`
+
+En una descarga posterior, `curl` informó IP remota `64.29.17.1`, URL final `https://www.chalamandramagistral.com/` y HTTP 200. Una ejecución previa falló al escribir en `/tmp` (curl 23); la descarga posterior a `$HOME/chalamandra-home.html` se completó y permitió inspeccionar title y canonical.
+
+Cabeceras observadas incluyeron `server: Vercel`, `strict-transport-security: max-age=63072000`, `x-frame-options: DENY`, `x-content-type-options: nosniff` y `content-security-policy-report-only`. Esta última indica modo de reporte, no aplicación de bloqueo CSP; requiere evaluación específica antes de afirmar que CSP está haciendo enforcement.
+
+### 10.5 Asociación Vercel y deployment de producción
+
+Registro de inspección de Vercel reportado el 2026-12-03:
+
+| Campo | Valor |
+|---|---|
+| Proyecto | `chalamandra-magistral-hlxd` |
+| Project ID | `prj_bM0Y4bv6f1qdRV7Iz1NHnAsqG5LJ` |
+| Dominio apex | `chalamandramagistral.com`, verificado; redirección a `www` (301) |
+| Dominio canónico | `www.chalamandramagistral.com`, verificado |
+| Deployment | `dpl_GaN4uXDT5s6qir2zz6Skni17AoHe` |
+| Estado | `READY` |
+| Repositorio | `Chalamandra-Magistral-deco/CHALAMANDRA-MAGISTRAL` |
+| Rama | `main` |
+| Commit de producción | `9c8d18aedaebff9aad4d4645b316c1c5bbf070a4` |
+| Mensaje | `fix(build): vercel-build usa venv en ${TMPDIR:-/tmp} para Termux y Vercel` |
+
+El commit existe en GitHub y se reportó el check de Vercel como `success`. Esta trazabilidad identifica el commit asociado al deployment inspeccionado; **no demuestra que el HEAD local de Termux coincida**. Esa comparación queda pendiente.
+
+### 10.6 Dictamen y límites
+
+**Verificado en el alcance de las pruebas:**
+1. Los nameservers responden autoritativamente y comparten SOA serial.
+2. MX son consistentes por UDP/TCP en ambos nameservers.
+3. SPF y DMARC están publicados.
+4. `www` y los seis subdominios consultados apuntan mediante CNAME a destinos Vercel.
+5. Apex redirige a `www`; `www` responde HTTPS 200.
+6. Title y canonical identifican a `www` como URL canónica.
+7. Proyecto Vercel, dominios y deployment de producción fueron identificados en la inspección reportada.
+
+**Pendiente:**
+- Explicar la variación histórica de las respuestas A del apex.
+- Comparar el commit de producción con el HEAD local y con el estado actual de la rama `main`.
+- Auditar el contenido y comportamiento funcional del portal, formularios, analítica, consentimiento y CSP.
+- Probar la disponibilidad funcional de cada subdominio de aplicación por separado.
+- Verificar entregabilidad real del correo, no solo publicación de DNS.
+
+**Control:** no se modificaron registros DNS, configuración Vercel, Workers, código de aplicación ni despliegues durante esta auditoría. Cualquier cambio posterior requiere evidencia específica y autorización explícita.
+
+---
