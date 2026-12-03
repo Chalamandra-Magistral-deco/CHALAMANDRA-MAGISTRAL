@@ -32,7 +32,7 @@ Criterios:
 | Triada | `POST /api/gemini`; Microsoft Entra mediante MSAL; adquisición/renovación de token | Flujo cliente identificable; API y tenant no probados |
 | Pirinola | Referencias textuales a Stripe/checkout en el bundle inicial; sin dominio Stripe extraído de sus URLs | Insuficiente para afirmar integración de pago |
 | SystemDecode | Cliente Supabase; métodos de Auth; proyecto `qusrfuwduxpuidowofgc` | Autenticación cliente identificada; tablas/RPC de negocio no localizadas en la búsqueda realizada |
-| TriCentric | Supabase Auth; tres tablas; tres RPC; Edge Function `srap-analysis`; Payment Link de Stripe | Modelo de datos y operaciones cliente identificados; ejecución y permisos no probados |
+| TriCentric | Supabase Auth; tres tablas; tres RPC; Edge Function `srap-analysis`; Payment Link de Stripe en CTA «COMPRAR LA VERSIÓN DIGITAL» dentro de «Mapa de decisiones» | CTA comercial externo confirmado; verificación de pago, webhook, activación y entrega no localizados en el bundle inspeccionado |
 | Oráculo | `POST /api/oracle`; solicitud con `method`, `context`, `situation` | Contrato cliente identificable; backend y respuesta real no probados |
 
 ## 3. Evidencia por aplicación
@@ -126,10 +126,14 @@ Función Edge:
 - `srap-analysis`, invocada mediante `supabase.functions.invoke`.
 - El cliente obtiene la sesión y exige una sesión antes de ejecutar el análisis; si no existe, muestra un mensaje de inicio de sesión.
 
-Comercio:
-- Payment Link presente: `https://buy.stripe.com/8x228raef65k1Lq6uCgfu00`.
+Comercio — componente `hw` de la sección `offer`:
+- Variable `cw` definida con el Payment Link: `https://buy.stripe.com/8x228raef65k1Lq6uCgfu00`.
+- El componente presenta la oferta «Mapa de decisiones» y el encabezado «¿Tienes una decisión difícil?».
+- Describe tres etapas: «01 · OBSERVA», «02 · EXPLORA» y «03 · ELIGE».
+- Presenta dos CTA distintos: «COMENZAR EL MAPA», con destino interno `#exam`, y «COMPRAR LA VERSIÓN DIGITAL», con `href:cw`, `target:"_blank"` y `rel:"noreferrer"`.
+- La inspección del bundle no encontró referencias asociadas a este componente a `MXN`, `USD`, `precio`, `premium`, `entrega`, `success_url`, `session_id`, `verify-payment` o `webhook`. Las coincidencias de `download` observadas corresponden a código genérico del SDK, no a una entrega comercial identificada.
 
-Dictamen: el bundle expone un modelo cliente de datos y operaciones de negocio más explícito que el observado en SystemDecode. Los nombres permiten inferir propósito, pero no revelan parámetros completos, lógica SQL, efectos secundarios, permisos, RLS ni comportamiento transaccional. No se ejecutaron las RPC ni la Edge Function. La presencia del Payment Link no demuestra cobro o webhook funcional.
+Dictamen: queda confirmado un CTA comercial que dirige a un Stripe Payment Link desde la oferta «Mapa de decisiones». El CTA de uso gratuito `#exam` y el CTA de compra externa son recorridos separados en el componente inspeccionado. No hay evidencia en este bundle de que el pago desbloquee `#exam`, registre derechos de compra o active una entrega digital. No se identificaron en esta inspección precio, Checkout Session controlada por la aplicación, URL de retorno, verificación server-side, webhook ni mecanismo de fulfillment. Las tablas, RPC y Edge Function de Supabase continúan siendo referencias cliente; sus definiciones y permisos no se han probado.
 
 ### 3.6 Oráculo
 
@@ -173,6 +177,6 @@ Son dos proyectos distintos. No hay evidencia en esta inspección que justifique
 
 ## 7. Fuentes de evidencia
 
-Fuente primaria: bundles JavaScript públicos recuperados desde los seis hosts indicados, con nombres de archivo y cadenas/métodos consignados por aplicación. Los resultados y fragmentos fueron proporcionados mediante inspecciones de terminal ejecutadas el 2026-12-03. No se conservaron aquí copias binarias ni hashes SHA-256 de los bundles; por tanto, este registro describe la evidencia observada en esa fecha, no una reproducción criptográficamente fijada.
+Fuente primaria: bundles JavaScript públicos recuperados desde los seis hosts indicados, con nombres de archivo y cadenas/métodos consignados por aplicación. Para TriCentric, la inspección de terminal del 2026-12-03 recuperó el fragmento completo del componente comercial desde `/assets/index-BWOUFAtZ.js`, incluyendo la definición de `cw` y el componente `hw`. No se conservaron aquí copias binarias ni hashes SHA-256 de los bundles; por tanto, este registro describe la evidencia observada en esa fecha, no una reproducción criptográficamente fijada.
 
 ---
