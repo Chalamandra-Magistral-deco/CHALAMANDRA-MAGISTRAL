@@ -358,7 +358,7 @@ Se incorpora el registro técnico detallado en [CM-003 — Evidencia técnica de
 | Triada | `POST /api/gemini`; MSAL/Entra con `acquireTokenSilent`, `acquireTokenRedirect`, `loginRedirect`, `logoutRedirect` | Integración cliente identificada; tenant y API no probados |
 | Pirinola | Cadenas `stripe` y `checkout`, sin URL Stripe extraída | Evidencia insuficiente para afirmar pago integrado |
 | SystemDecode | Proyecto Supabase `qusrfuwduxpuidowofgc`; métodos Supabase Auth | Auth cliente identificada; tablas/RPC de negocio no localizadas en esta búsqueda |
-| TriCentric | Proyecto Supabase `xgupisrhrihiymmwdlqg`; tres tablas, tres RPC, Edge Function `srap-analysis`; Payment Link Stripe | Modelo cliente identificable; SQL, RLS, permisos y ejecución no probados |
+| TriCentric | Proyecto Supabase `xgupisrhrihiymmwdlqg`; tres tablas, tres RPC, Edge Function `srap-analysis`; CTA «COMPRAR LA VERSIÓN DIGITAL» en «Mapa de decisiones» dirigido a Stripe Payment Link | CTA comercial externo confirmado; precio, verificación, webhook, registro de compra, activación y entrega no demostrados |
 | Oráculo | `POST /api/oracle` con `method`, `context`, `situation` | Contrato cliente identificable; backend no probado |
 
 ### 11.2 Diferenciación de evidencia
@@ -376,7 +376,7 @@ Se incorpora el registro técnico detallado en [CM-003 — Evidencia técnica de
 2. Triada: tenant/scopes Entra y validación server-side del token en `/api/gemini`.
 3. Pirinola: chunks lazy-loaded y recorrido real para determinar si existe checkout.
 4. SystemDecode: migraciones, tablas, RLS y llamadas de datos no visibles como literales en el bundle principal.
-5. TriCentric: definiciones SQL, RLS, RPC y permisos de `srap-analysis`.
+5. TriCentric: definir SQL, RLS, RPC y permisos de `srap-analysis`; investigar por separado si existe un mecanismo externo de verificación de Stripe, registro de compra, activación y entrega. El bundle solo acredita un CTA a Payment Link.
 6. Oráculo: implementación server-side de `/api/oracle`, validación y límites.
 
 **Regla:** los hallazgos actualizan el inventario de evidencia, no el estado de producción ni el estado comercial de los activos. No se modificaron DNS, servicios Supabase, Stripe, Workers, código de aplicación ni despliegues.
