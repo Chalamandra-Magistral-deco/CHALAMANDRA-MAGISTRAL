@@ -134,3 +134,31 @@ Este documento registra hechos; no autoriza cambios. No modificar DNS, dominios 
 ---
 
 **Documento relacionado:** [CM-002 — Catálogo Maestro de Activos](CM-002_CATALOGO_MAESTRO_ACTIVOS.md).
+
+## 11. Aplicaciones públicas — evidencia técnica cliente (2026-12-03)
+
+Esta sección complementa el mapa DNS/HTTPS. No altera las asociaciones de DNS ni Vercel documentadas arriba. El registro técnico completo está en [CM-003 — Evidencia técnica de aplicaciones públicas](CM-003_EVIDENCIA_TECNICA_APLICACIONES_PUBLICAS.md).
+
+| Host | Bundle inspeccionado | Integraciones/rutas observadas | Límite de la evidencia |
+|---|---|---|---|
+| `interactive` | `index-CcRtp-G0.js` | Stripe Payment Link; `GET /api/verify-payment`; `POST /api/contact`; Calendly; WhatsApp dinámico | El cliente muestra configuración/entrega pendiente; no se probó compra ni activación |
+| `triada` | `index-HL5nBzhQ.js` | `POST /api/gemini`; MSAL/Entra y adquisición/renovación de token | Tenant, scopes y endpoint no probados |
+| `pirinola` | `index-CnBvELz0.js` | Cadenas Stripe/checkout | Sin destino Stripe extraído; no clasificar como checkout operativo |
+| `systemdecode` | `index-DD6uleOU.js` | Supabase project ref `qusrfuwduxpuidowofgc`; Auth | Tablas/RPC de negocio no localizadas en esta búsqueda |
+| `tricentric` | `index-BWOUFAtZ.js` | Supabase project ref `xgupisrhrihiymmwdlqg`; Auth; tablas `tricentric_practices`, `user_achievements`, `user_profiles`; RPC `complete_evaluation`, `complete_tricentric_practice`, `ensure_user_profile`; Edge Function `srap-analysis`; Stripe Payment Link | Definiciones SQL, RLS, permisos y ejecución no probados |
+| `oraculo` | `index-BORKyY5N.js` | `POST /api/oracle` con `method`, `context`, `situation` | Backend y respuesta real no probados |
+
+### 11.1 Interpretación arquitectónica
+
+- SystemDecode y TriCentric apuntan a **dos proyectos Supabase distintos**. La evidencia no justifica consolidación ni cambios de configuración.
+- TriCentric expone en el cliente un modelo de datos y operaciones de negocio más explícito que SystemDecode en la inspección realizada. Esto no permite concluir que SystemDecode carezca de tablas o backend.
+- Triada usa un patrón de token MSAL/Entra y envía el token como Bearer a su ruta Gemini. No se encontró `loginPopup`; el código observado usa redirección.
+- Interactive tiene lógica de verificación de pago y contacto, pero el propio cliente conserva mensajes de checkout/entrega pendientes. El recorrido comercial no se considera cerrado.
+- Las referencias a Stripe en Pirinola no bastan para afirmar una integración real.
+- Oráculo presenta un contrato de API cliente, no una disponibilidad server-side demostrada.
+
+### 11.2 Alcance
+
+Las seis rutas raíz habían respondido HTTPS 200 en la ronda comunicada. Las pruebas de bundles son inspección estática; no ejecutaron login, pagos, consultas de datos, RPC, funciones Edge ni generación. No se modificaron registros DNS, proyectos Vercel, Supabase, Stripe ni código de las aplicaciones.
+
+**Pendiente de cierre:** pruebas controladas de contratos HTTP y autenticación, revisión de SQL/RLS de TriCentric, rastreo de acceso a datos en SystemDecode, inspección de chunks de Pirinola y validación de entrega post-pago en Interactive.
