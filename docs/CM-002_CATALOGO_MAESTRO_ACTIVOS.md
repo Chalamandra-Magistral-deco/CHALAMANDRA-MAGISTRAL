@@ -345,3 +345,38 @@ El commit existe en GitHub y se reportó el check de Vercel como `success`. Esta
 **Control:** no se modificaron registros DNS, configuración Vercel, Workers, código de aplicación ni despliegues durante esta auditoría. Cualquier cambio posterior requiere evidencia específica y autorización explícita.
 
 ---
+
+## 11. Actualización de evidencia — aplicaciones públicas (2026-12-03)
+
+Se incorpora el registro técnico detallado en [CM-003 — Evidencia técnica de aplicaciones públicas](CM-003_EVIDENCIA_TECNICA_APLICACIONES_PUBLICAS.md). La inspección es estática sobre HTML y bundles JavaScript públicos; no certifica funcionamiento de backend, autenticación, pagos, persistencia ni seguridad.
+
+### 11.1 Resumen de evidencia
+
+| Activo / aplicación | Evidencia nueva | Estado probatorio |
+|---|---|---|
+| Interactive | Payment Link Stripe; `GET /api/verify-payment`; `POST /api/contact`; Calendly; CTA condicionado a configuración de `VITE_DISCOVERY_APP_URL` | Lógica cliente observada; compra y entrega no probadas; el propio cliente muestra estados pendientes |
+| Triada | `POST /api/gemini`; MSAL/Entra con `acquireTokenSilent`, `acquireTokenRedirect`, `loginRedirect`, `logoutRedirect` | Integración cliente identificada; tenant y API no probados |
+| Pirinola | Cadenas `stripe` y `checkout`, sin URL Stripe extraída | Evidencia insuficiente para afirmar pago integrado |
+| SystemDecode | Proyecto Supabase `qusrfuwduxpuidowofgc`; métodos Supabase Auth | Auth cliente identificada; tablas/RPC de negocio no localizadas en esta búsqueda |
+| TriCentric | Proyecto Supabase `xgupisrhrihiymmwdlqg`; tres tablas, tres RPC, Edge Function `srap-analysis`; Payment Link Stripe | Modelo cliente identificable; SQL, RLS, permisos y ejecución no probados |
+| Oráculo | `POST /api/oracle` con `method`, `context`, `situation` | Contrato cliente identificable; backend no probado |
+
+### 11.2 Diferenciación de evidencia
+
+- La respuesta HTTPS 200 de la ruta raíz de los seis hosts acredita disponibilidad HTTP de esa ruta en el momento de la prueba, no funcionalidad integral.
+- Las cadenas de SDK y sus conteos no se interpretan como operaciones de negocio.
+- Los dos project refs Supabase corresponden a proyectos distintos; no hay base para fusionarlos ni reconfigurarlos.
+- Las tablas y RPC identificadas en TriCentric son nombres referenciados por el cliente; sus definiciones, parámetros, efectos y políticas no se han inspeccionado.
+- La presencia de Payment Links de Stripe no demuestra cobro, webhook ni entrega.
+- No se ejecutaron llamadas de autenticación, RPC, Edge Functions, APIs de generación ni transacciones.
+
+### 11.3 Prioridades de verificación
+
+1. Interactive: endpoint de verificación, webhook, configuración de URL de entrega y autorización post-pago.
+2. Triada: tenant/scopes Entra y validación server-side del token en `/api/gemini`.
+3. Pirinola: chunks lazy-loaded y recorrido real para determinar si existe checkout.
+4. SystemDecode: migraciones, tablas, RLS y llamadas de datos no visibles como literales en el bundle principal.
+5. TriCentric: definiciones SQL, RLS, RPC y permisos de `srap-analysis`.
+6. Oráculo: implementación server-side de `/api/oracle`, validación y límites.
+
+**Regla:** los hallazgos actualizan el inventario de evidencia, no el estado de producción ni el estado comercial de los activos. No se modificaron DNS, servicios Supabase, Stripe, Workers, código de aplicación ni despliegues.
