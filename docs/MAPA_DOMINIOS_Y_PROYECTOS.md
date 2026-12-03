@@ -145,13 +145,14 @@ Esta sección complementa el mapa DNS/HTTPS. No altera las asociaciones de DNS n
 | `triada` | `index-HL5nBzhQ.js` | `POST /api/gemini`; MSAL/Entra y adquisición/renovación de token | Tenant, scopes y endpoint no probados |
 | `pirinola` | `index-CnBvELz0.js` | Cadenas Stripe/checkout | Sin destino Stripe extraído; no clasificar como checkout operativo |
 | `systemdecode` | `index-DD6uleOU.js` | Supabase project ref `qusrfuwduxpuidowofgc`; Auth | Tablas/RPC de negocio no localizadas en esta búsqueda |
-| `tricentric` | `index-BWOUFAtZ.js` | Supabase project ref `xgupisrhrihiymmwdlqg`; Auth; tablas `tricentric_practices`, `user_achievements`, `user_profiles`; RPC `complete_evaluation`, `complete_tricentric_practice`, `ensure_user_profile`; Edge Function `srap-analysis`; Stripe Payment Link | Definiciones SQL, RLS, permisos y ejecución no probados |
+| `tricentric` | `index-BWOUFAtZ.js` | Supabase project ref `xgupisrhrihiymmwdlqg`; Auth; tablas `tricentric_practices`, `user_achievements`, `user_profiles`; RPC `complete_evaluation`, `complete_tricentric_practice`, `ensure_user_profile`; Edge Function `srap-analysis`; CTA «COMPRAR LA VERSIÓN DIGITAL» de «Mapa de decisiones» hacia Stripe Payment Link | CTA comercial externo observado; precio, verificación, webhook, activación y entrega no demostrados |
 | `oraculo` | `index-BORKyY5N.js` | `POST /api/oracle` con `method`, `context`, `situation` | Backend y respuesta real no probados |
 
 ### 11.1 Interpretación arquitectónica
 
 - SystemDecode y TriCentric apuntan a **dos proyectos Supabase distintos**. La evidencia no justifica consolidación ni cambios de configuración.
 - TriCentric expone en el cliente un modelo de datos y operaciones de negocio más explícito que SystemDecode en la inspección realizada. Esto no permite concluir que SystemDecode carezca de tablas o backend.
+- El bundle de TriCentric muestra dos CTA separados: «COMENZAR EL MAPA» hacia `#exam` y «COMPRAR LA VERSIÓN DIGITAL» hacia un Stripe Payment Link externo (`target="_blank"`, `rel="noreferrer"`). No se encontró en el bundle inspeccionado evidencia de precio, `success_url`, `session_id`, `verify-payment`, webhook o entrega comercial; no afirmar que la compra desbloquee el mapa ni que active derechos.
 - Triada usa un patrón de token MSAL/Entra y envía el token como Bearer a su ruta Gemini. No se encontró `loginPopup`; el código observado usa redirección.
 - Interactive tiene lógica de verificación de pago y contacto, pero el propio cliente conserva mensajes de checkout/entrega pendientes. El recorrido comercial no se considera cerrado.
 - Las referencias a Stripe en Pirinola no bastan para afirmar una integración real.
